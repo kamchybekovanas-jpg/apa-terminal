@@ -46,7 +46,7 @@ const input = view.input;
 let playing = null; // идущая анимация (загрузка или hack)
 
 function applyTheme(name) {
-  document.documentElement.dataset.theme = name;
+  document.documentElement.dataset.skin = name;
 }
 
 function play(frames) {

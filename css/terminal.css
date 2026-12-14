@@ -1,4 +1,4 @@
-/* Апа-терминал. Три темы через data-theme на <html>: apa (по умолчанию), retro, cyber. */
+/* Апа-терминал. Три темы через data-skin на <html>: apa (по умолчанию), retro, cyber. */
 
 @font-face {
   font-family: 'JetBrains Mono';
@@ -15,7 +15,7 @@
 }
 
 /* ---------- тема «апа»: старый телевизор в рамке из шырдака ---------- */
-[data-theme='apa'] {
+[data-skin='apa'] {
   --page: #24130d;
   --page-2: #3a1d13;
   --frame: #9e2a1e;
@@ -35,7 +35,7 @@
 }
 
 /* ---------- тема retro: зелёный люминофор ---------- */
-[data-theme='retro'] {
+[data-skin='retro'] {
   --page: #020402;
   --page-2: #0a120a;
   --frame: #1b1f1a;
@@ -55,7 +55,7 @@
 }
 
 /* ---------- тема cyber: неон ---------- */
-[data-theme='cyber'] {
+[data-skin='cyber'] {
   --page: #05061a;
   --page-2: #120a33;
   --frame: #0d1033;
@@ -103,10 +103,10 @@ body {
   background-repeat: round, no-repeat; /* целое число плиток — узор не обрезается по краям */
   box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(255 255 255 / 0.06);
 }
-[data-theme='retro'] .frame, [data-theme='cyber'] .frame { background-size: auto; background-repeat: no-repeat; padding: 0 14px 14px; }
-[data-theme='retro'] .titlebar, [data-theme='cyber'] .titlebar { margin: 0 -14px; background: transparent; }
-[data-theme='cyber'] .frame { padding: 0 3px 3px; }
-[data-theme='cyber'] .titlebar { margin: 0 -3px; }
+[data-skin='retro'] .frame, [data-skin='cyber'] .frame { background-size: auto; background-repeat: no-repeat; padding: 0 14px 14px; }
+[data-skin='retro'] .titlebar, [data-skin='cyber'] .titlebar { margin: 0 -14px; background: transparent; }
+[data-skin='cyber'] .frame { padding: 0 3px 3px; }
+[data-skin='cyber'] .titlebar { margin: 0 -3px; }
 
 .titlebar {
   margin: 0 -24px;
@@ -155,7 +155,7 @@ body {
   background: radial-gradient(120% 100% at 50% 50%, transparent 60%, rgb(0 0 0 / 0.35));
 }
 /* строки развёртки — только в retro */
-[data-theme='retro'] .screen::before {
+[data-skin='retro'] .screen::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -231,8 +231,8 @@ body {
   body { padding: 0; }
   .frame { height: 100dvh; border-radius: 0; padding: 0 12px 12px; background-size: 12px 12px, auto; }
   .titlebar { margin: 0 -12px; border-radius: 0; padding: 0 14px !important; }
-  [data-theme='retro'] .frame, [data-theme='cyber'] .frame { padding: 0 6px 6px; }
-  [data-theme='retro'] .titlebar, [data-theme='cyber'] .titlebar { margin: 0 -6px; }
+  [data-skin='retro'] .frame, [data-skin='cyber'] .frame { padding: 0 6px 6px; }
+  [data-skin='retro'] .titlebar, [data-skin='cyber'] .titlebar { margin: 0 -6px; }
   .titlebar__hint { display: none; }
   .screen { padding: 12px 10px 10px; border-radius: 10px; }
   .prompt { font-size: 0.875em; }

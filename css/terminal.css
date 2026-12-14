@@ -1,0 +1,243 @@
+/* Апа-терминал. Три темы через data-theme на <html>: apa (по умолчанию), retro, cyber. */
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../fonts/jetbrains-mono.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --font: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', 'DejaVu Sans Mono', Menlo, Consolas, monospace;
+  --size: clamp(13px, 0.55vw + 10px, 16px);
+  --lh: 1.5;
+  --radius: 14px;
+}
+
+/* ---------- тема «апа»: старый телевизор в рамке из шырдака ---------- */
+[data-theme='apa'] {
+  --page: #24130d;
+  --page-2: #3a1d13;
+  --frame: #9e2a1e;
+  --frame-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%239e2a1e'/%3E%3Cpath d='M12 6.5l5.5 5.5-5.5 5.5-5.5-5.5z' fill='%23f1dcb4'/%3E%3Cpath d='M12 9.5l2.5 2.5-2.5 2.5-2.5-2.5z' fill='%239e2a1e'/%3E%3Cpath d='M6.5 12C3.5 12 2 9 4 7.5s3.5 1 2 2M17.5 12c3 0 4.5-3 2.5-4.5s-3.5 1-2 2M6.5 12c-3 0-4.5 3-2.5 4.5s3.5-1 2-2M17.5 12c3 0 4.5 3 2.5 4.5s-3.5-1-2-2' fill='none' stroke='%23f1dcb4' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+  --frame-text: #f6e6c6;
+  --screen: #1a110b;
+  --text: #ffc46b;
+  --dir: #8fd8c8;
+  --accent: #ffe6ad;
+  --muted: #b98d5c;
+  --err: #ff8a70;
+  --art: #f7d9a6;
+  --prompt: #ff9f5a;
+  --caret: #ffc46b;
+  --glow: 0 0 6px rgb(255 170 70 / 0.35);
+  --select: rgb(255 196 107 / 0.25);
+}
+
+/* ---------- тема retro: зелёный люминофор ---------- */
+[data-theme='retro'] {
+  --page: #020402;
+  --page-2: #0a120a;
+  --frame: #1b1f1a;
+  --frame-pattern: linear-gradient(180deg, #2a302a, #141814);
+  --frame-text: #8fa58f;
+  --screen: #031004;
+  --text: #5dff8a;
+  --dir: #b8ffcb;
+  --accent: #d4ffe0;
+  --muted: #2fa557;
+  --err: #ffd45d;
+  --art: #8dffaa;
+  --prompt: #5dff8a;
+  --caret: #5dff8a;
+  --glow: 0 0 5px rgb(93 255 138 / 0.55);
+  --select: rgb(93 255 138 / 0.25);
+}
+
+/* ---------- тема cyber: неон ---------- */
+[data-theme='cyber'] {
+  --page: #05061a;
+  --page-2: #120a33;
+  --frame: #0d1033;
+  --frame-pattern: linear-gradient(120deg, #ff2bd6, #6a3bff 45%, #00e5ff);
+  --frame-text: #ffffff;
+  --screen: #080b24;
+  --text: #cfeeff;
+  --dir: #00e5ff;
+  --accent: #ff5ce1;
+  --muted: #7b84c9;
+  --err: #ff4f7b;
+  --art: #9df3ff;
+  --prompt: #ff5ce1;
+  --caret: #00e5ff;
+  --glow: 0 0 7px rgb(0 229 255 / 0.45);
+  --select: rgb(255 92 225 / 0.3);
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; }
+
+body {
+  background: radial-gradient(120% 90% at 50% 0%, var(--page-2), var(--page) 70%);
+  color: var(--text);
+  font: 400 var(--size) / var(--lh) var(--font);
+  display: grid;
+  place-items: center;
+  padding: clamp(0px, 2.5vw, 32px);
+  transition: background-color 300ms ease;
+}
+
+::selection { background: var(--select); }
+
+/* рамка-корпус */
+.frame {
+  width: min(1040px, 100%);
+  height: min(860px, calc(100dvh - 2 * clamp(0px, 2.5vw, 32px)));
+  display: flex;
+  flex-direction: column;
+  padding: 0 24px 24px;
+  border-radius: calc(var(--radius) + 6px);
+  background: var(--frame-pattern), var(--frame);
+  background-size: 24px 24px, auto;
+  background-repeat: round, no-repeat; /* целое число плиток — узор не обрезается по краям */
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.7), inset 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+[data-theme='retro'] .frame, [data-theme='cyber'] .frame { background-size: auto; background-repeat: no-repeat; padding: 0 14px 14px; }
+[data-theme='retro'] .titlebar, [data-theme='cyber'] .titlebar { margin: 0 -14px; background: transparent; }
+[data-theme='cyber'] .frame { padding: 0 3px 3px; }
+[data-theme='cyber'] .titlebar { margin: 0 -3px; }
+
+.titlebar {
+  margin: 0 -24px;
+  padding: 0 28px !important;
+  border-radius: calc(var(--radius) + 6px) calc(var(--radius) + 6px) 0 0;
+  background: var(--frame);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 4px;
+  color: var(--frame-text);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.45);
+}
+.titlebar__dots { display: flex; gap: 6px; }
+.titlebar__dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--frame-text); opacity: 0.85; box-shadow: inset 0 -2px 0 rgb(0 0 0 / 0.25); }
+.titlebar__dots i:nth-child(2) { opacity: 0.6; }
+.titlebar__dots i:nth-child(3) { opacity: 0.35; }
+.titlebar__title { flex: 1; text-align: center; }
+.titlebar__hint { font-weight: 400; opacity: 0.8; }
+
+/* экран */
+.screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px 12px;
+  border-radius: var(--radius);
+  background: var(--screen);
+  overflow: hidden;
+  cursor: text;
+  isolation: isolate;
+  box-shadow: inset 0 0 60px rgb(0 0 0 / 0.65), inset 0 0 0 2px rgb(0 0 0 / 0.4);
+}
+/* лёгкое виньетирование кинескопа */
+.screen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(120% 100% at 50% 50%, transparent 60%, rgb(0 0 0 / 0.35));
+}
+/* строки развёртки — только в retro */
+[data-theme='retro'] .screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: repeating-linear-gradient(180deg, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 3px);
+}
+
+.output {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+  overscroll-behavior: contain;
+}
+
+.line {
+  margin: 0;
+  min-height: calc(var(--size) * var(--lh));
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-shadow: var(--glow);
+}
+.line.art { white-space: pre; overflow-wrap: normal; color: var(--art); overflow-x: auto; }
+.line.dir { color: var(--dir); font-weight: 600; }
+.line.err { color: var(--err); }
+.line.muted { color: var(--muted); }
+.line.accent { color: var(--accent); font-weight: 600; }
+.line.options { color: var(--dir); }
+.line .p { color: var(--prompt); }
+.line.echo { margin-top: 2px; }
+
+.input-line {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6ch;
+  padding-top: 2px;
+}
+.prompt {
+  color: var(--prompt);
+  white-space: nowrap;
+  text-shadow: var(--glow);
+  font-weight: 600;
+}
+.cmd {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  caret-color: var(--caret);
+  font: inherit;
+  text-shadow: var(--glow);
+}
+.cmd:disabled { opacity: 0.4; }
+.screen:focus-within { box-shadow: inset 0 0 60px rgb(0 0 0 / 0.65), inset 0 0 0 2px color-mix(in srgb, var(--caret) 35%, transparent); }
+
+/* мерцание при загрузке — одно движение на всю страницу */
+.screen.booting { animation: power-on 700ms ease-out both; }
+@keyframes power-on {
+  0% { filter: brightness(3) saturate(0); clip-path: inset(49.5% 0 49.5% 0); }
+  45% { filter: brightness(1.8); clip-path: inset(0 0 0 0); }
+  100% { filter: none; clip-path: inset(0 0 0 0); }
+}
+
+@media (max-width: 640px) {
+  body { padding: 0; }
+  .frame { height: 100dvh; border-radius: 0; padding: 0 12px 12px; background-size: 12px 12px, auto; }
+  .titlebar { margin: 0 -12px; border-radius: 0; padding: 0 14px !important; }
+  [data-theme='retro'] .frame, [data-theme='cyber'] .frame { padding: 0 6px 6px; }
+  [data-theme='retro'] .titlebar, [data-theme='cyber'] .titlebar { margin: 0 -6px; }
+  .titlebar__hint { display: none; }
+  .screen { padding: 12px 10px 10px; border-radius: 10px; }
+  .prompt { font-size: 0.875em; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

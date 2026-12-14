@@ -1,0 +1,12 @@
+{
+  "name": "apa-terminal",
+  "version": "1.0.0",
+  "description": "Терминал в браузере с виртуальной файловой системой и характером бабушки из аила",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/",
+    "start": "node scripts/serve.js"
+  },
+  "license": "MIT"
+}

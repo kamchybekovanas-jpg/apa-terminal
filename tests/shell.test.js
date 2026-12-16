@@ -41,6 +41,7 @@ test('ловушка «пути»: cd в файл, в несуществующе
   const s = sh();
   assert.deepEqual(errs(s, 'cd readme.txt'), ['cd: не папка: readme.txt']);
   assert.deepEqual(errs(s, 'cd nowhere'), ['cd: нет такой папки: nowhere']);
+  assert.match(out(s, 'cd nowhere'), /Вы сейчас в ~/);
   assert.deepEqual(errs(s, 'cat nope.txt'), ['cat: нет такого файла: nope.txt']);
   assert.deepEqual(errs(s, 'cat notes'), ['cat: это папка: notes']);
   assert.deepEqual(errs(s, 'cat'), ['cat: какой файл показать? Например: cat readme.txt']);
@@ -189,4 +190,15 @@ test('характер: fortune, koysay, chai/coffee, hack, theme, пасхал�
   assert.match(out(s, 'xyzzy'), /Colossal Cave/);
   assert.doesNotMatch(out(s, 'help'), /xyzzy/, 'пасхалки не светятся в help');
   assert.deepEqual(s.execute('clear').effects, { clear: true });
+});
+
+test('cd по относительному пути не из той папки — подсказка с полным путём', () => {
+  const s = sh();
+  const text = out(s, 'cd yurt/sunduk');
+  assert.match(text, /cd: нет такой папки: yurt\/sunduk/);
+  assert.match(text, /Вы сейчас в ~ — путь считается отсюда/);
+  assert.match(text, /Такая папка есть: cd ~\/ayil\/yurt\/sunduk/);
+  s.execute('open 473');
+  s.execute('cd ~/ayil/yurt/sunduk');
+  assert.equal(out(s, 'pwd'), '/home/guest/ayil/yurt/sunduk');
 });

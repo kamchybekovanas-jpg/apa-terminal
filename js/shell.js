@@ -233,6 +233,23 @@ export class Shell {
     return out;
   }
 
+  /** Подсказка, когда относительный путь не найден: где вы сейчас и где такая папка есть. */
+  cdHint(arg) {
+    const want = arg.split('/').filter((x) => x && x !== '.');
+    if (want.length === 0 || want.includes('..')) return [line(`Вы сейчас в ${prettyPath(this.cwd)} — путь считается отсюда (pwd покажет, где вы).`, 'muted')];
+    const found = [];
+    const walk = (node, parts) => {
+      if (node.type !== 'dir' || found.length >= 3) return;
+      const tail = parts.slice(-want.length);
+      if (parts.length >= want.length && tail.every((p, i) => p === want[i])) found.push(parts);
+      for (const [name, child] of Object.entries(node.children)) walk(child, [...parts, name]);
+    };
+    walk(this.vfs.root, []);
+    const out = [line(`Вы сейчас в ${prettyPath(this.cwd)} — путь считается отсюда.`, 'muted')];
+    if (found.length) out.push(line(`Такая папка есть: cd ${prettyPath(found[0])}`, 'muted'));
+    return out;
+  }
+
   // ----- автодополнение -----
   /** Дополнить строку по Tab. Возвращает { line, options }. */
   complete(input) {
@@ -393,7 +410,9 @@ export const COMMANDS = {
       } catch (e) {
         if (!(e instanceof FsError)) throw e;
         if (e.code === 'ELOCKED') return { lines: [err('cd: сундук заперт. Нужен код из трёх цифр: open 123'), line('Подсказка: cat ~/ayil/start.txt', 'muted')] };
-        return { lines: [this.fsErr('cd', e, args[0] ?? '~')] };
+        const out = [this.fsErr('cd', e, args[0] ?? '~')];
+        if (e.code === 'ENOENT' && args[0] && !/^[/~]/.test(args[0])) out.push(...this.cdHint(args[0]));
+        return { lines: out };
       }
       this.prevCwd = this.cwd;
       this.cwd = parts;
